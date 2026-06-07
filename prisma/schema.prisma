@@ -1,0 +1,35 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Model {
+  id          String   @id @default(cuid())
+  name        String
+  provider    String
+  accuracy    Float?
+  latencyMs   Int?
+  costPer1k   Float?
+  evaluatedAt String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Task {
+  id          String   @id @default(cuid())
+  title       String
+  projectId   String
+  projectName String
+  clientId    String
+  assignedTo  String?
+  status      String   @default("pending") // "pending", "in_progress", "done"
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
