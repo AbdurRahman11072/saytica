@@ -12,9 +12,11 @@ type SortConfig = {
 export default function LeaderboardTable({ initialModels }: { initialModels: Model[] }) {
   const [models] = useState<Model[]>(initialModels);
   const [sortConfig, setSortConfig] = useState<SortConfig>(null);
+  console.log(models);
+
 
   const sortedModels = useMemo(() => {
-    let sortableModels = [...models];
+    const sortableModels = [...models];
     if (sortConfig !== null) {
       sortableModels.sort((a, b) => {
         const aValue = a[sortConfig.key];

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Task } from '@prisma/client';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CheckCircle2, CircleDashed, Clock, ChevronRight } from 'lucide-react';
+import { ReactNode } from 'react';
 
 type Role = 'annotator' | 'client';
 type Status = 'pending' | 'in_progress' | 'done';
@@ -141,7 +142,16 @@ export default function TaskBoard({ initialTasks }: { initialTasks: Task[] }) {
   );
 }
 
-function TaskColumn({ title, icon, tasks, onUpdate, isUpdating, nextLabel }: any) {
+interface TaskColumnProps {
+  title: string;
+  icon: ReactNode;
+  tasks: Task[];
+  onUpdate: (taskId: string, currentStatus: string) => void;
+  isUpdating: string | null;
+  nextLabel?: string;
+}
+
+function TaskColumn({ title, icon, tasks, onUpdate, isUpdating, nextLabel }: TaskColumnProps) {
   return (
     <div className="glass-panel p-4 flex flex-col h-[600px]">
       <div className="flex items-center justify-between mb-4 pb-2 border-b border-white/10">
@@ -193,7 +203,7 @@ function TaskColumn({ title, icon, tasks, onUpdate, isUpdating, nextLabel }: any
   );
 }
 
-function StatCard({ title, count, icon }: { title: string, count: number, icon: any }) {
+function StatCard({ title, count, icon }: { title: string, count: number, icon: ReactNode }) {
   return (
     <div className="glass-card p-6 flex flex-col items-center justify-center text-center gap-2">
       {icon}
