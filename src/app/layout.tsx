@@ -30,11 +30,7 @@ export default function RootLayout({
                 </Link>
               </div>
             </div>
-            <div className="flex items-center">
-              <div className="px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 text-xs font-medium border border-blue-500/20">
-                v1.0 Beta
-              </div>
-            </div>
+
           </div>
         </nav>
         <main className="max-w-7xl mx-auto px-6 py-12">
